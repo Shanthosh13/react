@@ -1,0 +1,61 @@
+import React, { useState } from 'react';
+
+function App() {
+  const [todos, setTodos] = useState([]);
+  const [newTodo, setNewTodo] = useState('');
+  const addTodo = () => {
+    if (newTodo.trim() === '') return; // prevent empty todos
+    setTodos([...todos, newTodo]);
+    setNewTodo('');
+  };
+
+  const deleteTodo = (index) => {
+    const updatedTodos = todos.filter((_, i) => i !== index);
+    setTodos(updatedTodos);
+  };
+
+  return (
+    <div style={styles.container}>
+      <h2>📝 My To-Do List</h2>
+
+      <div style={styles.inputArea}>
+        <input
+          type="text"
+          placeholder="Enter a task..."
+          value={newTodo}
+          onChange={(e) => setNewTodo(e.target.value)}
+          style={styles.input}
+        />
+        <button onClick={addTodo} style={styles.button}>Add</button>
+      </div>
+
+      <ul style={styles.list}>
+        {todos.map((todo, index) => (
+          <li key={index} style={styles.listItem}>
+            {todo}
+            <button onClick={() => deleteTodo(index)} style={styles.deleteBtn}>
+              ❌
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+const styles = {
+  container: { textAlign: 'center', marginTop: 40, fontFamily: 'Arial' },
+  inputArea: { marginBottom: 20 },
+  input: { padding: 8, width: 200 },
+  button: { padding: '8px 12px', marginLeft: 10 },
+  list: { listStyle: 'none', padding: 0 },
+  listItem: {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 10,
+    margin: '8px 0',
+  },
+  deleteBtn: { padding: '4px 8px', cursor: 'pointer' },
+};
+
+export default App;
